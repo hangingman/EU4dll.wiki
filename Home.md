@@ -7,6 +7,13 @@ Welcome to the EU4dll wiki!
 
 ## 編集後記
 
+このリポジトリの Linux 移植は、最初は AI なしで始めた。
+
+* 2020年に Issue #1 で注入の構造を整理、2022年の Issue #5 では移植の進め方を自分で調べた。
+* 本体を mmap で読む案、本体が非PIEなので `dlopen` では扱えないことまで確かめたが、そこで一度頓挫した。対象を dll 側にする案と `LD_PRELOAD` の資料集めだけが残った。
+
+* AIがでたあとGeminiの見解が参考になった。`dl_iterate_phdr` と `mprotect` を使う案が Issue #5 、できそうだと判断して PoC から再開した。
+
 このリポジトリの Linux 移植は、時期ごとに違う AI と進めた。
 
 * 2025年11月から12月にかけては、Cline と Gemini CLI を使い、中身のモデルは Gemini 3 だった。D言語への移植、Windows 用プロジェクトの削除、`ScopedPatch` の実装などがこの時期に進んだ。なお、Cline から使う想定だった Serena は、ほとんど活用できなかった。
